@@ -1,0 +1,74 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+}
+
+.splash {
+  height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 1;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  transform: scale(0.92);
+  filter: drop-shadow(0 0 0 rgba(229, 9, 20, 0));
+  will-change: transform, opacity, filter;
+}
+
+.content img {
+  width: clamp(120px, 25vw, 320px);
+  max-width: 70vw;
+  height: auto;
+  display: block;
+}
+
+.splash.play .content {
+  animation: netflixPopGlow 2200ms ease-in-out forwards;
+}
+
+@keyframes netflixPopGlow {
+  0% {
+    opacity: 0;
+    transform: scale(0.86);
+    filter: drop-shadow(0 0 0 rgba(229, 9, 20, 0));
+  }
+  12% {
+    opacity: 1;
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 18px rgba(229, 9, 20, 0.55));
+  }
+  22% {
+    transform: scale(0.99);
+    filter: drop-shadow(0 0 26px rgba(229, 9, 20, 0.85));
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1);
+    filter: drop-shadow(0 0 14px rgba(229, 9, 20, 0.45));
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 0 rgba(229, 9, 20, 0));
+  }
+}
